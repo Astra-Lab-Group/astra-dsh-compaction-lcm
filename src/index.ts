@@ -1,7 +1,9 @@
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@deepseek-ai/cordis'
 import BasicCompactionEngine from 'astra-dsh-compaction'
 import type { SummarizationInput, SummaryResult } from 'astra-dsh-compaction/summary'
+import { buildLcmExpandTool, buildLcmFindTool } from './tools.ts'
 
 /**
  * Declared capabilities (see the distribution contract): deterministic
@@ -28,6 +30,13 @@ function countChars(blocks: readonly ContentBlock[]): number {
  * nothing is lost. No model call is made.
  */
 export class LcmCompactionEngine extends BasicCompactionEngine {
+  constructor(ctx: Context, config: Record<string, unknown> = {}) {
+    super(ctx, config)
+    // The lossless pair: find inside what compaction removed, expand one node.
+    ctx.tools.register(buildLcmFindTool())
+    ctx.tools.register(buildLcmExpandTool())
+  }
+
   protected override async summarize(
     input: SummarizationInput,
     _agent: Agent,

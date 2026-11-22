@@ -20,14 +20,17 @@ The lossy default replaces a range with prose that loses detail. This backend re
 
 ## Tools
 
-The backend contributes one standard tool (no new interface):
+The backend contributes two standard tools (no new interface):
 
 ```
-lcm_expand(range)  → the original events for one digest node's range
-lcm_find(query)    → digest nodes matching a query, with their ranges
+lcm_find(query)     → sequence numbers inside the compacted ranges that match
+lcm_expand(seq)     → the original content of one shadowed event
 ```
 
-Both are thin adapters over the session log; the second reuses `ctx.sessionQuery` rather than implementing a search engine.
+Both are thin reads over the session log: `lcm_find` scans the shadowed ranges
+and `lcm_expand` derives one event's message. Neither keeps an index or
+implements a search engine; a stronger search stays the job of the host's
+session query.
 
 ## Configuration
 

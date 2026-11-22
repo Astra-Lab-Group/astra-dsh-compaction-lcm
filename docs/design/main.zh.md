@@ -20,14 +20,14 @@
 
 ## 工具
 
-后端贡献的均为标准工具（不定义新接口）：
+后端贡献的是两个标准工具（不定义新接口）：
 
 ```
-lcm_expand(range)  → 某个摘要节点范围的原始事件
-lcm_find(query)    → 匹配查询的摘要节点及其范围
+lcm_find(query)     → sequence numbers inside the compacted ranges that match
+lcm_expand(seq)     → the original content of one shadowed event
 ```
 
-两者都是会话日志之上的薄适配；第二个复用 `ctx.sessionQuery` 而非自建搜索引擎。
+两者都只是对会话日志的薄读取：`lcm_find` 扫描被压缩的范围，`lcm_expand` 还原单个事件的消息。二者都不维护索引、不实现搜索引擎；更强的检索仍由宿主的会话查询承担。
 
 ## 配置
 
