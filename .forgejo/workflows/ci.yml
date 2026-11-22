@@ -25,6 +25,14 @@ jobs:
           # credentials carry it.
           git clone -q --depth 1 "${GITHUB_SERVER_URL}/alrcatraz/astra-dsh-compaction.git" ../astra-dsh-compaction
           ls ../astra-dsh-compaction/package.json
+      - name: Fetch the pinned harness tree
+        run: |
+          # tsconfig maps the host packages to harness sources, so the typecheck
+          # needs that tree beside this one, at the distro revision the plugins
+          # were written against.
+          git clone -q --depth 1 --branch ah/v0.1.0-dev.1 \
+            "${GITHUB_SERVER_URL}/alrcatraz/astra-harness.git" ../astra-harness
+          test -f ../astra-harness/packages/compaction/compaction/src/index.ts
       - name: Start the Guix daemon
         run: |
           # The fleet cache and the fleet CA arrive as runner-injected envs
