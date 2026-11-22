@@ -1,0 +1,36 @@
+{
+  "name": "astra-dsh-compaction-lcm",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=esm --external:@deepseek-ai/* --external:astra-dsh-session --external:@deepseek-ai/cordis --outfile=lib/index.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.0",
+    "vite-tsconfig-paths": "^5.0.0"
+  },
+  "dsh": {
+    "runtimeDeps": "host-provided; the toolchain is ../astra-harness/.guix/manifest.scm"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "dependencies": {
+    "astra-dsh-compaction": "file:../astra-dsh-compaction"
+  }
+}

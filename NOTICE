@@ -1,0 +1,1 @@
+Derived from the DeepSeek Harness compaction design (AGPL-3.0-or-later, pinned 0.2.2-rc.3). The structured-digest mechanism is an independent reproduction of the LCM (Lossless Context Management) concept; no Hermes code is used. Licensed AGPL-3.0-or-later.
