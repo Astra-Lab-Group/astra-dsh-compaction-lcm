@@ -30,6 +30,9 @@ function countChars(blocks: readonly ContentBlock[]): number {
  * nothing is lost. No model call is made.
  */
 export class LcmCompactionEngine extends BasicCompactionEngine {
+  /** Recorded on every decision so a reader knows which digest format it sees. */
+  readonly provenance = { digestFormat: 'structured/v1' } as const
+
   constructor(ctx: Context, config: Record<string, unknown> = {}) {
     super(ctx, config)
     // The lossless pair: find inside what compaction removed, expand one node.
