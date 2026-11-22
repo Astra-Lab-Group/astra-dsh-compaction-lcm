@@ -23,14 +23,14 @@ jobs:
           # The backends depend on the base package by relative file: path, so a
           # fresh checkout needs the base beside it. LAN git; the runner's own
           # credentials carry it.
-          git -c http.extraHeader="${FLEET_GIT_AUTH}" clone -q --depth 1 "${GITHUB_SERVER_URL}/alrcatraz/astra-dsh-compaction.git" ../astra-dsh-compaction
+          git -c http.extraHeader="Authorization: ${FLEET_GIT_AUTH}" clone -q --depth 1 "${GITHUB_SERVER_URL}/alrcatraz/astra-dsh-compaction.git" ../astra-dsh-compaction
           ls ../astra-dsh-compaction/package.json
       - name: Fetch the pinned harness tree
         run: |
           # tsconfig maps the host packages to harness sources, so the typecheck
           # needs that tree beside this one, at the distro revision the plugins
           # were written against.
-          git -c http.extraHeader="${FLEET_GIT_AUTH}" clone -q --depth 1 --branch ah/v0.1.0-dev.1 \
+          git -c http.extraHeader="Authorization: ${FLEET_GIT_AUTH}" clone -q --depth 1 --branch ah/v0.1.0-dev.1 \
             "${GITHUB_SERVER_URL}/alrcatraz/astra-harness.git" ../astra-harness
           test -f ../astra-harness/packages/compaction/compaction/src/index.ts
       - name: Start the Guix daemon
