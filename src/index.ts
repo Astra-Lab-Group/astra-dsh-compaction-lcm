@@ -1,7 +1,7 @@
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type { Context } from '@deepseek-ai/cordis'
-import BasicCompactionEngine from 'astra-dsh-compaction'
+import BasicCompactionEngine from '@astra-lab-group/astra-dsh-compaction'
 import type { SummarizationInput, SummaryResult } from 'astra-dsh-compaction/summary'
 import { buildLcmExpandTool, buildLcmFindTool } from './tools.ts'
 

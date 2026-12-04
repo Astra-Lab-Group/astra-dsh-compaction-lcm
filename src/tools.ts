@@ -1,5 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { Session } from 'astra-dsh-session'
+import type { Session } from '@astra-lab-group/astra-dsh-session'
 
 type Seq = Parameters<Session['eventAt']>[0]
 
