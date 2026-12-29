@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import LcmCompactionEngine, { capabilities } from '../src/index.ts'
-import BasicCompactionEngine from 'astra-dsh-compaction'
+import BasicCompactionEngine from '@astra-lab-group/astra-dsh-compaction'
 
 // The digest is deterministic and model-free: we call the prototype hook
 // directly. Full range replacement is exercised by the distribution baseline.
